@@ -1,6 +1,6 @@
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
-import { BrowserRouter } from 'react-router-dom';
+import { BrowserRouter, HashRouter } from 'react-router-dom';
 
 import '@fontsource/quicksand/500.css';
 import '@fontsource/quicksand/700.css';
@@ -17,16 +17,21 @@ if (!rootEl) {
   throw new Error('Root element #root not found in index.html');
 }
 
+// Standalone build (`npm run build:standalone`): one HTML file that opens by double-click
+// (file://), so routes live in the URL hash and there is no service worker.
+const STANDALONE = import.meta.env.VITE_STANDALONE === 'true';
+const Router = STANDALONE ? HashRouter : BrowserRouter;
+
 createRoot(rootEl).render(
   <StrictMode>
-    <BrowserRouter>
+    <Router>
       <AppProviders>
         <App />
       </AppProviders>
-    </BrowserRouter>
+    </Router>
   </StrictMode>
 );
 
 // Phase 10: installable PWA with an offline core experience. Registered after render so it
 // never delays first paint; safe no-op in browsers without service worker support.
-registerServiceWorker();
+if (!STANDALONE) registerServiceWorker();

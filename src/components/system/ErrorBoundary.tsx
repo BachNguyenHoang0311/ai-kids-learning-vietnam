@@ -41,7 +41,7 @@ export default class ErrorBoundary extends Component<Props, State> {
         <div className="flex gap-3">
           <PrimaryButton onClick={this.handleReset}>Thử lại</PrimaryButton>
           <a
-            href="/world"
+            href={import.meta.env.VITE_STANDALONE === 'true' ? '#/world' : '/world'}
             className="inline-flex items-center justify-center gap-2 rounded-full border-2 border-stone-200 bg-white px-6 py-3 font-heading font-bold text-stone-600 shadow-sm transition-transform active:scale-95 hover:scale-105 dark:border-slate-600 dark:bg-slate-800 dark:text-stone-200"
           >
             Về trang chủ
