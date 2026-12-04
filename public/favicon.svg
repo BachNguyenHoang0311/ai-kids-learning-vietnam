@@ -1,0 +1,9 @@
+<svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="AI Kids Learning Vietnam logo">
+  <path d="M8 40 A24 24 0 0 1 56 40" fill="none" stroke="#FDA4AF" stroke-width="6" stroke-linecap="round" />
+  <path d="M13 40 A19 19 0 0 1 51 40" fill="none" stroke="#FCD34D" stroke-width="6" stroke-linecap="round" />
+  <path d="M18 40 A14 14 0 0 1 46 40" fill="none" stroke="#7DD3FC" stroke-width="6" stroke-linecap="round" />
+  <path
+    d="M32 44 L34.2 50.2 L40.8 50.4 L35.6 54.3 L37.5 60.6 L32 56.9 L26.5 60.6 L28.4 54.3 L23.2 50.4 L29.8 50.2 Z"
+    fill="#A78BFA"
+  />
+</svg>

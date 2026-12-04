@@ -1,0 +1,12 @@
+<svg viewBox="0 0 192 192" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Kashika's Learning World app icon">
+  <rect width="192" height="192" rx="40" fill="#FFFBEB" />
+  <g transform="translate(24,20)">
+    <path d="M24 120 A72 72 0 0 1 168 120" fill="none" stroke="#FDA4AF" stroke-width="18" stroke-linecap="round" />
+    <path d="M39 120 A57 57 0 0 1 153 120" fill="none" stroke="#FCD34D" stroke-width="18" stroke-linecap="round" />
+    <path d="M54 120 A42 42 0 0 1 138 120" fill="none" stroke="#7DD3FC" stroke-width="18" stroke-linecap="round" />
+    <path
+      d="M96 132 L102.6 150.6 L122.4 151.2 L106.8 162.9 L112.5 181.8 L96 170.7 L79.5 181.8 L85.2 162.9 L69.6 151.2 L89.4 150.6 Z"
+      fill="#A78BFA"
+    />
+  </g>
+</svg>
