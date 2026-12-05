@@ -43,8 +43,14 @@ function precacheManifest(): Plugin {
 // https://vite.dev/config/
 // `--mode standalone` (see .env.standalone) inlines everything into one offline HTML file.
 export default defineConfig(({ mode }) => ({
-  // GitHub Pages serves the app under /<repo>/ (set in .env.pages); everything else at '/'.
+  // GitHub Pages serves the app under /<repo>/; everything else at '/'.
   base: process.env.VITE_BASE ?? (mode === 'pages' ? '/ai-kids-learning-vietnam/' : '/'),
+  // Build-shape flags live here, in version control — NOT in .env.* files, which .gitignore
+  // excludes (that once made the CI Pages build ship without hash routing). See runtime.ts.
+  define: {
+    'import.meta.env.VITE_HASH_ROUTER': JSON.stringify(String(mode === 'pages' || mode === 'standalone')),
+    'import.meta.env.VITE_STANDALONE': JSON.stringify(String(mode === 'standalone')),
+  },
   plugins: [
     react(),
     tailwindcss(),

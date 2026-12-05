@@ -49,6 +49,7 @@ Providers gom trong `src/AppProviders.tsx` (dùng chung cho app và test).
 | D12 | Manifest `orientation: any`, `lang: vi` | Tablet xoay ngang được |
 | D13 | 3 kiểu build (`src/config/runtime.ts`): gốc domain (BrowserRouter), GitHub Pages (`--mode pages`: base `/ai-kids-learning-vietnam/` + HashRouter), standalone 1 file (`--mode standalone`) | Pages không có SPA fallback; HashRouter tránh 404 khi tải lại. Standalone mở bằng double-click |
 | D14 | Đường dẫn manifest/SW tương đối; SW precache toàn bộ `assets/` (danh sách sinh lúc build), tên cache = hash | Offline đầy đủ trên điện thoại; mỗi deploy tự làm mới cache |
+| D16 | Cờ build (`VITE_HASH_ROUTER`, `VITE_STANDALONE`) đặt bằng `define` trong `vite.config.ts`, không dùng file `.env.*` | `.gitignore` loại `.env.*` → bản CI đầu tiên thiếu hash router, mở link gốc ra "Không tìm thấy trang". Đã sửa và kiểm thử lại với đúng các file có trong git |
 | D15 | Host: GitHub Pages qua GitHub Actions (test → build → deploy). Repo public | Miễn phí, https, không cần tài khoản dịch vụ khác. Pages miễn phí yêu cầu repo public |
 
 ## 5. Audit phụ thuộc chi phí / dịch vụ ngoài
