@@ -17,6 +17,7 @@ import { FEATURES } from './config/features';
 // initial bundle only has to contain Welcome/Home/CategoryPage. Nothing about behavior
 // changes — React.lazy + Suspense just defers downloading a page until it's visited.
 const VietnameseHub = lazy(() => import('./pages/VietnameseHub'));
+const TodayPage = lazy(() => import('./pages/TodayPage'));
 const EnglishHub = lazy(() => import('./pages/EnglishHub'));
 const HindiHub = lazy(() => import('./pages/HindiHub'));
 const MathsHub = lazy(() => import('./pages/MathsHub'));
@@ -59,6 +60,7 @@ export default function App() {
       <Route element={<AppShell />}>
         <Route path="/world" element={<Home />} />
         <Route path="/learn" element={<CategoryPage areaId="learn" />} />
+        <Route path="/today" element={<TodayPage />} />
         <Route path="/learn/vietnamese" element={<VietnameseHub />} />
         <Route path="/learn/english" element={<EnglishHub />} />
         {FEATURES.legacyHindi && <Route path="/learn/hindi" element={<HindiHub />} />}

@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react';
+import { DailyPlanProvider } from './context/DailyPlanContext';
 import { SettingsProvider } from './context/SettingsContext';
 import { SoundProvider } from './context/SoundContext';
 import { ProfileProvider } from './context/ProfileContext';
@@ -29,7 +30,9 @@ export default function AppProviders({ children }: { children: ReactNode }) {
                 <GalleryProvider>
                   <SessionProvider>
                     <AchievementsProvider>
-                      <AIContextProvider>{children}</AIContextProvider>
+                      <AIContextProvider>
+                        <DailyPlanProvider>{children}</DailyPlanProvider>
+                      </AIContextProvider>
                     </AchievementsProvider>
                   </SessionProvider>
                 </GalleryProvider>

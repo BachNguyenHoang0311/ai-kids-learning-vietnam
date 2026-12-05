@@ -1,6 +1,6 @@
 # PROJECT_STATE.md — AI Kids Learning Vietnam
 
-_Cập nhật: 2026-12-05 — Phase 1 hoàn thành; đã đưa lên GitHub + GitHub Pages; offline precache toàn bộ (kéo từ Phase 4)._
+_Cập nhật: 2026-12-05 — Phase 1 hoàn thành; Phase 2 (Learning MVP) phần lõi hoàn thành: lớp curriculum + giáo án 14 ngày theo chương trình lớp 1 chuẩn; deploy GitHub Pages._
 Đọc file này trước khi làm việc tiếp, để không phá vỡ kiến trúc hiện có.
 
 ## 1. Mục tiêu và nguyên tắc
@@ -105,11 +105,30 @@ Test privacy (`src/test/privacy.test.ts`) chặn việc vô tình đưa lại t�
 - Lịch sử hoạt động cũ (nếu có) vẫn hiển thị nhãn tiếng Anh do được lưu dạng text; bản cài mới không bị ảnh hưởng.
 - `HindiHub.tsx` và dữ liệu Hindi giữ nguyên tiếng Hindi/Anh (đang ẩn).
 
+## 10. Phase 2 — Giáo án lớp 1 chuẩn (2026-12-05)
+
+**Nguồn thứ tự bài (đã tra cứu, đối chiếu ≥2 nguồn):**
+- Tiếng Việt 1 — Kết nối tri thức, Tập 1: Bài 1 A a · 2 B b, dấu huyền · 3 C c, dấu sắc · 4 E e Ê ê · 5 Ôn tập · 6 O o, dấu hỏi · 7 Ô ô, dấu nặng · 8 D d Đ đ · 9 Ơ ơ, dấu ngã · 10 Ôn tập · 11 I i K k · 12 H h L l · 13 U u Ư ư · 14 Ch ch Kh kh.
+- Toán 1 — Kết nối tri thức, Chủ đề 1: Tiết học đầu tiên · Bài 1 Các số 0–5 · Bài 2 Các số 6–10 · Bài 3 Nhiều hơn, ít hơn, bằng nhau · Bài 4 So sánh số.
+- Tiếng Anh 1 — Chương trình Làm quen tiếng Anh lớp 1–2 (tự chọn, 70 tiết/năm ≈ 2 tiết/tuần), theo Tiếng Anh 1 Global Success: Unit 1 (B: ball, bike, book), Unit 2 (C: cake, car, cat, cup). App đi đúng nhịp trường (14 ngày ≈ 3 tuần ≈ 2 unit), không học vượt.
+
+**Kiến trúc:** `src/curriculum/` — dữ liệu giáo án khai báo (`types.ts`), độc lập game engine; `activityBuilders.tsx` chuyển khai báo → FlashCard/FindIt/Tracing có sẵn (không sửa engine). Đổi bộ sách: thêm thư mục dữ liệu + đăng ký trong `curriculum/index.ts`, build với `VITE_CURRICULUM=<id>`.
+
+**Quy tắc kế hoạch (rule-based, `plan.ts`):** mỗi ngày 3 bài (TV ~12', Toán ~10', TA ~8' = 30'); ngày xong khi đủ hoạt động 3 môn; ngày tiếp theo tự mở vào ngày lịch sau; ngày bỏ lỡ không mất bài; phụ huynh có thể mở sớm / học lại từ đầu (tab Giáo án).
+
+**Bản quyền và kiểm duyệt:** chỉ theo THỨ TỰ bài của sách; mọi tiếng, từ, câu, bài tập do dự án biên soạn. Nội dung soạn với hỗ trợ của AI → `reviewStatus: 'draft'`, hiển thị cảnh báo "chưa được giáo viên duyệt" trong Góc phụ huynh cho đến khi có người duyệt.
+
+**Kiểm thử tự động:** test bắt buộc mỗi bài Tiếng Việt chỉ dùng chữ cái + dấu thanh đã học tới bài đó; mỗi hoạt động của 14 ngày sinh vòng chơi hợp lệ (chạy 25 lần/hoạt động vì có ngẫu nhiên); đáp án Toán đúng (dấu >,<,=; lớn/bé; liền trước/sau); bài nghe tiếng Anh không lộ đáp án; luật tiến ngày; UI chơi một bài theo từng bước và lưu tiến độ.
+
+**Lỗi phát hiện nhờ test:** engine gọi `onComplete` rồi `onClose` cùng một nhịp → đọc state cũ làm thoát bài thay vì sang bước tiếp. Sửa bằng `useRef`.
+
+**Hạn chế còn lại Phase 2:** tô chữ thường tiếng Việt chưa có (engine chỉ có path chữ hoa) — tạm dùng tô nét cơ bản + chữ số; nội dung cần giáo viên duyệt; chỉ 14 ngày đầu; giáo án chưa nằm trong bản sao lưu Xuất/Nhập dữ liệu.
+
 ## 9. Trạng thái phase
 
 ```
 Phase 1: COMPLETED   (2026-12-04)
-Phase 2: NOT STARTED
+Phase 2: CORE COMPLETED (2026-12-05) — 14-day KNTT plan; pending: lowercase VN tracing, teacher review
 Phase 3: NOT STARTED
 Phase 4: NOT STARTED (DEPLOYMENT.md draft available)
 ```

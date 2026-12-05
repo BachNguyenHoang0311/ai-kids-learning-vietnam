@@ -9,6 +9,7 @@ const ROUTES = [
   '/',
   '/world',
   '/learn',
+  '/today',
   '/learn/vietnamese',
   '/learn/maths',
   '/learn/english',

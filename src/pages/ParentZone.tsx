@@ -1,9 +1,10 @@
 import { useState } from 'react';
-import { LayoutDashboard, TrendingUp, History, Trophy, Award, Database, SlidersHorizontal } from 'lucide-react';
+import { LayoutDashboard, CalendarDays, TrendingUp, History, Trophy, Award, Database, SlidersHorizontal } from 'lucide-react';
 import { HomeButton } from '../components/ui/Button';
 import { SectionHeader } from '../components/ui/Indicators';
 import ParentGate from '../components/parent/ParentGate';
 import DashboardTab from '../components/parent/DashboardTab';
+import PlanTab from '../components/parent/PlanTab';
 import ProgressTab from '../components/parent/ProgressTab';
 import ActivityTab from '../components/parent/ActivityTab';
 import RewardsTab from '../components/parent/RewardsTab';
@@ -11,10 +12,11 @@ import AchievementsTab from '../components/parent/AchievementsTab';
 import DataTab from '../components/parent/DataTab';
 import SettingsTab from '../components/parent/SettingsTab';
 
-type TabId = 'dashboard' | 'progress' | 'activity' | 'rewards' | 'achievements' | 'data' | 'settings';
+type TabId = 'dashboard' | 'plan' | 'progress' | 'activity' | 'rewards' | 'achievements' | 'data' | 'settings';
 
 const TABS: { id: TabId; label: string; icon: typeof LayoutDashboard }[] = [
   { id: 'dashboard', label: 'Tổng quan', icon: LayoutDashboard },
+  { id: 'plan', label: 'Giáo án', icon: CalendarDays },
   { id: 'progress', label: 'Tiến độ', icon: TrendingUp },
   { id: 'activity', label: 'Hoạt động', icon: History },
   { id: 'rewards', label: 'Phần thưởng', icon: Trophy },
@@ -63,6 +65,7 @@ export default function ParentZone() {
       </div>
 
       {tab === 'dashboard' && <DashboardTab />}
+      {tab === 'plan' && <PlanTab />}
       {tab === 'progress' && <ProgressTab />}
       {tab === 'activity' && <ActivityTab />}
       {tab === 'rewards' && <RewardsTab />}

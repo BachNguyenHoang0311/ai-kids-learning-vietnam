@@ -119,6 +119,7 @@ export const STORAGE_KEYS = {
   activityLog: 'akv.activityLog.v1',
   session: 'akv.session.v1',
   achievements: 'akv.achievements.v1',
+  plan: 'akv.plan.v1',
 };
 
 /** Reward events older than this are dropped from history so localStorage stays small. */

@@ -11,6 +11,34 @@ import { useRewards } from '../context/RewardsContext';
 import { useTimeOfDay } from '../hooks';
 import { getTimeBasedGreeting, randomPhrase } from '../utils';
 import { AREAS, MASCOT_PHRASES } from '../data/constants';
+import { useDailyPlan } from '../context/DailyPlanContext';
+import { isDayDone, lessonDoneCount } from '../curriculum/plan';
+import { PLAN_SUBJECTS } from '../curriculum';
+
+/** Big entry point to the daily 30-minute plan. */
+function TodayCard() {
+  const { curriculum, state, today } = useDailyPlan();
+  const total = PLAN_SUBJECTS.reduce((n, s) => n + today[s].activities.length, 0);
+  const done = PLAN_SUBJECTS.reduce((n, s) => n + lessonDoneCount(state, today.day, today[s]), 0);
+  const finished = isDayDone(state, curriculum, today.day);
+  return (
+    <Link
+      to="/today"
+      className="relative mx-auto mt-4 flex max-w-xl items-center gap-4 rounded-3xl bg-gradient-to-r from-emerald-100 to-sky-100 p-4 shadow-md transition-transform hover:scale-[1.02] active:scale-95 dark:from-slate-800 dark:to-slate-700"
+    >
+      <span className="text-5xl" aria-hidden="true">{finished ? '🏆' : '📚'}</span>
+      <span className="flex flex-1 flex-col text-left">
+        <span className="font-heading text-xl font-bold text-stone-700 dark:text-stone-100">Bài học hôm nay</span>
+        <span className="text-sm text-stone-600 dark:text-stone-300">
+          Ngày {today.day}/{curriculum.days.length} · Tiếng Việt, Toán, Tiếng Anh · {finished ? 'Đã xong 🎉' : `${done}/${total} hoạt động`}
+        </span>
+        <span className="mt-1 h-2 w-full overflow-hidden rounded-full bg-white/80 dark:bg-slate-600">
+          <span className="block h-full rounded-full bg-emerald-400" style={{ width: `${(done / total) * 100}%` }} />
+        </span>
+      </span>
+    </Link>
+  );
+}
 
 export default function Home() {
   useTimeOfDay(); // re-renders periodically so the greeting stays fresh across a long-open tab
@@ -55,6 +83,8 @@ export default function Home() {
           size={100}
         />
       </div>
+
+      <TodayCard />
 
       <div className="relative mt-3 flex justify-center">
         <PrimaryButton onClick={handleSurpriseTap} className="px-6 py-3 text-lg">
