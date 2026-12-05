@@ -1,6 +1,6 @@
 # PROJECT_STATE.md — AI Kids Learning Vietnam
 
-_Cập nhật: 2026-12-04 — Phase 1 (Working Application) hoàn thành._
+_Cập nhật: 2026-12-05 — Phase 1 hoàn thành; đã đưa lên GitHub + GitHub Pages; offline precache toàn bộ (kéo từ Phase 4)._
 Đọc file này trước khi làm việc tiếp, để không phá vỡ kiến trúc hiện có.
 
 ## 1. Mục tiêu và nguyên tắc
@@ -47,6 +47,9 @@ Providers gom trong `src/AppProviders.tsx` (dùng chung cho app và test).
 | D10 | Thêm Vitest + Testing Library + jsdom (devDependencies) | Cần test tự động; không ảnh hưởng bundle |
 | D11 | Nâng `react-router-dom` lên 7.18.7, `vitest` lên 4.x | `npm audit`: 0 lỗ hổng |
 | D12 | Manifest `orientation: any`, `lang: vi` | Tablet xoay ngang được |
+| D13 | 3 kiểu build (`src/config/runtime.ts`): gốc domain (BrowserRouter), GitHub Pages (`--mode pages`: base `/ai-kids-learning-vietnam/` + HashRouter), standalone 1 file (`--mode standalone`) | Pages không có SPA fallback; HashRouter tránh 404 khi tải lại. Standalone mở bằng double-click |
+| D14 | Đường dẫn manifest/SW tương đối; SW precache toàn bộ `assets/` (danh sách sinh lúc build), tên cache = hash | Offline đầy đủ trên điện thoại; mỗi deploy tự làm mới cache |
+| D15 | Host: GitHub Pages qua GitHub Actions (test → build → deploy). Repo public | Miễn phí, https, không cần tài khoản dịch vụ khác. Pages miễn phí yêu cầu repo public |
 
 ## 5. Audit phụ thuộc chi phí / dịch vụ ngoài
 
@@ -86,6 +89,8 @@ tất cả hub pages, `components/activities/*`, `components/parent/*`, `compone
 | `npm audit` | ✅ 0 lỗ hổng |
 | `vite preview` + curl các route chính, manifest, sw, icon | ✅ 200; `dist/` không chứa ảnh .jpg |
 | Chrome headless (390×844, 1024×768, 1280×800): Trang chủ, Học, Tiếng Việt, flashcard, Chữ và hình, Toán, Góc phụ huynh | ✅ hiển thị đúng dấu tiếng Việt, không lỗi JS |
+| Mô phỏng GitHub Pages (subpath) + Chrome: SW activated, cache 57 file, **tắt mạng** → 12 màn chính đều mở được | ✅ |
+| Standalone qua `file://`: điều hướng, game, Góc phụ huynh, lưu dữ liệu sau reload | ✅ |
 
 Test privacy (`src/test/privacy.test.ts`) chặn việc vô tình đưa lại tên/ảnh/ngày sinh của chủ repo gốc.
 
@@ -94,7 +99,6 @@ Test privacy (`src/test/privacy.test.ts`) chặn việc vô tình đưa lại t�
 - Nội dung Toán vẫn ở mức làm quen (số 1–10, cộng/trừ trong phạm vi 5) → Phase 2 bổ sung chuẩn lớp 1.
 - Tiếng Việt mới có 29 chữ cái, nhận diện chữ, chữ–hình, 5 chủ đề từ vựng; chưa có âm ghép, vần, dấu thanh, tracing chữ tiếng Việt → Phase 2.
 - Chưa có Daily Plan, mastery theo kỹ năng, ôn câu sai → Phase 2–3.
-- Offline: màn chưa mở lần nào khi có mạng thì chưa được cache → Phase 4.
 - Giọng đọc phụ thuộc thiết bị; chưa có file audio thu sẵn. Chưa test trên thiết bị thật (Android/iOS/Windows).
 - Tên một số chữ cái khi đọc (vd. "ca" cho k, "quờ" cho q, "i dài" cho y) theo cách gọi phổ biến; cần giáo viên xác nhận theo bộ sách được chọn.
 - Lịch sử hoạt động cũ (nếu có) vẫn hiển thị nhãn tiếng Anh do được lưu dạng text; bản cài mới không bị ảnh hưởng.

@@ -8,6 +8,12 @@ kèm trò chơi, luyện viết, vẽ, âm nhạc, khám phá, phần thưởng 
 - **Dữ liệu ở lại trên thiết bị** (localStorage). Không gửi dữ liệu của trẻ ra ngoài.
 - Giọng đọc dùng Web Speech API có sẵn của thiết bị, có thông báo khi thiết bị thiếu giọng.
 
+## Dùng ngay
+
+- **Điện thoại / máy tính bảng / máy tính:** mở https://bachnguyenhoang0311.github.io/ai-kids-learning-vietnam/
+  rồi chọn *Thêm vào màn hình chính* (Android: menu ⋮; iPhone/iPad: Safari → Chia sẻ). Sau lần mở đầu tiên app chạy được khi không có mạng.
+- **Không cần mạng, không cần cài:** `npm run build:standalone` → mở `dist-standalone/index.html` bằng double-click.
+
 ## Chạy local
 
 Yêu cầu: Node.js 20+ (đã kiểm thử với Node 22).
@@ -17,6 +23,8 @@ npm ci --legacy-peer-deps   # lucide-react chưa khai báo peer React 19
 npm run dev                 # http://localhost:5173
 npm run check               # typecheck + test + production build
 npm run preview             # chạy bản build production
+npm run build:pages         # bản cho GitHub Pages (subpath + hash router)
+npm run build:standalone    # 1 file HTML chạy offline
 ```
 
 ## Cấu hình (tùy chọn)

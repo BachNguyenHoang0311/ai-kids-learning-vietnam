@@ -1,6 +1,7 @@
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 import { BrowserRouter, HashRouter } from 'react-router-dom';
+import { STANDALONE, USE_HASH_ROUTER } from './config/runtime';
 
 import '@fontsource/quicksand/500.css';
 import '@fontsource/quicksand/700.css';
@@ -17,10 +18,8 @@ if (!rootEl) {
   throw new Error('Root element #root not found in index.html');
 }
 
-// Standalone build (`npm run build:standalone`): one HTML file that opens by double-click
-// (file://), so routes live in the URL hash and there is no service worker.
-const STANDALONE = import.meta.env.VITE_STANDALONE === 'true';
-const Router = STANDALONE ? HashRouter : BrowserRouter;
+// See src/config/runtime.ts for the three build shapes (root, GitHub Pages, standalone file).
+const Router = USE_HASH_ROUTER ? HashRouter : BrowserRouter;
 
 createRoot(rootEl).render(
   <StrictMode>

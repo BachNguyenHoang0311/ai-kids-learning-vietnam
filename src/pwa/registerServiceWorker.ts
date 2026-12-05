@@ -10,7 +10,8 @@ export function registerServiceWorker() {
 
   window.addEventListener('load', () => {
     navigator.serviceWorker
-      .register('/sw.js')
+      // Relative to the app's base so it also works under a subpath (GitHub Pages).
+      .register(`${import.meta.env.BASE_URL}sw.js`, { scope: import.meta.env.BASE_URL })
       .then((registration) => {
         registration.addEventListener('updatefound', () => {
           const installing = registration.installing;

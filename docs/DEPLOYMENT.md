@@ -24,7 +24,14 @@ Không merge hoặc fetch history từ repository gốc.
 
 ## 3. Triển khai miễn phí — chọn một
 
-### A. Vercel (khuyến nghị: đã có sẵn `vercel.json`)
+### A. GitHub Pages (đang dùng — tự động)
+- Workflow `.github/workflows/deploy-pages.yml`: mỗi lần push lên `main` → `npm test` → `npm run build:pages` → deploy.
+- Bật một lần: repo → *Settings → Pages → Source: GitHub Actions*.
+- Địa chỉ: `https://<user>.github.io/ai-kids-learning-vietnam/`. Nếu đổi tên repo, đổi `base` trong `vite.config.ts` (mode `pages`) hoặc đặt biến `VITE_BASE`.
+- Bản Pages dùng hash router (`#/learn/maths`) nên tải lại trang ở bất kỳ màn nào cũng không bị 404.
+- GitHub Pages miễn phí yêu cầu repo **public**.
+
+### A2. Vercel (đã có sẵn `vercel.json`)
 1. Vercel → *Add New Project* → import repository.
 2. Framework: **Vite**. Build command: `npm run build`. Output: `dist`.
 3. Install command: `npm ci --legacy-peer-deps`.
@@ -50,7 +57,9 @@ Service worker đang giả định app chạy ở thư mục gốc `/`. Nên dù
 - Góc phụ huynh → Cài đặt → **Giọng đọc**: kiểm tra Tiếng Việt và Tiếng Anh đều "Có sẵn".
 - Góc phụ huynh → Cài đặt → **Trợ lý học tập**: phải ghi "chạy hoàn toàn ngoại tuyến".
 
-## 5. Lưu ý offline (đến hết Phase 1)
+## 5. Offline
 
-Service worker cache app shell ngay lần đầu, còn các màn học khác chỉ được cache **sau khi đã mở
-ít nhất một lần khi có mạng**. Precache toàn bộ thuộc Phase 4 (xem `PROJECT_STATE.md`).
+Khi build, danh sách toàn bộ file trong `assets/` được ghi vào `sw.js` (plugin `precacheManifest` trong
+`vite.config.ts`). Lần mở đầu tiên có mạng, service worker tải sẵn **mọi màn học** (~1,1 MB); sau đó app
+chạy hoàn toàn không cần mạng. Mỗi lần deploy, tên cache đổi theo hash nên thiết bị nhận bản mới và
+hiện thông báo "Đã có phiên bản mới — chạm để cập nhật".
